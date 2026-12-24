@@ -1,0 +1,15 @@
+{
+  "name": "proof-of-leaf",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Houseplants from photos: what each one is, how to care for it, how it is doing, and whether it is dead. A PWA on Cloudflare Workers, D1 and R2.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler d1 migrations apply proof-of-leaf --local && wrangler dev --local",
+    "deploy": "node scripts/provision.mjs && wrangler d1 migrations apply proof-of-leaf --remote && wrangler deploy",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.1"
+  }
+}

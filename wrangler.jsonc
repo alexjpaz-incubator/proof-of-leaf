@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "proof-of-leaf",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // The Worker runs first for /api/* and /photos/* only; everything else is static.
+    "run_worker_first": ["/api/*", "/photos/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "proof-of-leaf",
+      // Filled in by scripts/provision.mjs on first deploy.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    { "binding": "PHOTOS", "bucket_name": "proof-of-leaf-photos" }
+  ],
+  // Workers AI: names plants and reads their health from photos.
+  "ai": { "binding": "AI" },
+  "observability": { "enabled": true }
+}

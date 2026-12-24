@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Proof of Leaf</title>
+  <meta name="description" content="Your houseplants: what they are, when to water them and how they are doing.">
+  <meta name="theme-color" content="#f3f5ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141a15" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div id="offline" class="offline" hidden>You're offline. You can look, but not change anything.</div>
+  <main id="app" tabindex="-1"><p class="muted center">Loading…</p></main>
+  <nav id="bar" class="bar" hidden>
+    <button type="button" class="btn" data-photo="quick">Dead or alive?</button>
+    <button type="button" class="btn primary" data-photo="add">Add a plant</button>
+  </nav>
+
+  <div id="selection" class="bar" hidden>
+    <button type="button" class="btn" data-merge>Merge</button>
+    <button type="button" class="btn" data-archive="true">Archive</button>
+    <button type="button" class="btn" data-archive="false">Restore</button>
+    <button type="button" class="btn danger" data-delete-plants>Delete</button>
+  </div>
+
+  <dialog id="camera" aria-label="Camera">
+    <video id="camera-video" playsinline muted></video>
+    <button type="button" id="camera-tap" aria-label="Take the picture"><span class="target"></span></button>
+    <p id="camera-status" role="status"></p>
+    <button type="button" id="camera-gallery"></button>
+    <button type="button" id="camera-done" class="btn primary" hidden></button>
+    <button type="button" id="camera-close" aria-label="Close camera">✕</button>
+  </dialog>
+  <!-- For when the live camera is missing or blocked. Two inputs, because some Android versions offer only the camera or only the gallery. -->
+  <input type="file" id="from-camera" accept="image/*" capture="environment" hidden>
+  <input type="file" id="from-gallery" accept="image/*" hidden>
+  <dialog id="source" class="sheet" aria-labelledby="source-title">
+    <h2 id="source-title"></h2>
+    <p id="source-hint" class="muted"></p>
+    <button type="button" class="btn primary" data-source="from-camera">Take a photo</button>
+    <button type="button" class="btn" data-source="from-gallery" id="source-gallery"></button>
+    <button type="button" class="link" data-close>Cancel</button>
+  </dialog>
+  <dialog id="result" class="sheet" aria-label="Photo"></dialog>
+  <dialog id="merge" class="sheet" aria-labelledby="merge-title"></dialog>
+  <dialog id="edit" class="sheet" aria-label="Edit plant"></dialog>
+  <div id="photo-queue" role="status" aria-live="polite"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

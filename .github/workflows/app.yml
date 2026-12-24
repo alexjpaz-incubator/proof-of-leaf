@@ -1,0 +1,16 @@
+# Tests pull requests and deploys main: https://github.com/alexjpaz-incubator/.github
+name: app
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    uses: alexjpaz-incubator/.github/.github/workflows/app.yml@main
+    secrets: inherit
